@@ -1,86 +1,104 @@
-import { json } from "express"
+import { json } from "express";
+import Mascota from "../model/modeloMAscota.js";
 
 const data = [
-    {
-        id:1,
-        name:"Niko",
-        type:"Dog", 
-        raze:"Shit zu",
-        img:""
-    },
-    {
-        id:2,
-        name:"Gato",
-        type:"Cat", 
-        raze:"Common cat",
-        img:""
-    },
-    {
-        id:3,
-        name:"Peskao",
-        type:"Fish", 
-        raze:"Gold Fish",
-        img:""
-    },
-    {
-        id:4,
-        name:"Mbappe",
-        type:"Tortuga", 
-        raze:"Tortuga terrestre",
-        img:""
-    },
-    {
-        id:5,
-        name:"Dembelé",
-        type:"Mosquito", 
-        raze:"Mosquito saharawi",
-        img:""
+  {
+    id: 1,
+    name: "Niko",
+    type: "Dog",
+    raze: "Shit zu",
+    img: "",
+  },
+  {
+    id: 2,
+    name: "Gato",
+    type: "Cat",
+    raze: "Common cat",
+    img: "",
+  },
+  {
+    id: 3,
+    name: "Peskao",
+    type: "Fish",
+    raze: "Gold Fish",
+    img: "",
+  },
+  {
+    id: 4,
+    name: "Mbappe",
+    type: "Tortuga",
+    raze: "Tortuga terrestre",
+    img: "",
+  },
+  {
+    id: 5,
+    name: "Dembelé",
+    type: "Mosquito",
+    raze: "Mosquito saharawi",
+    img: "",
+  },
+];
+
+const mascotas = async (req, res) => {
+  try {
+    const mascotas = await Mascota.find();
+    res.status(201).json({ mascotas, total: mascotas.length });
+  } catch {
+    res.status(400).json({ mensaje: "Error al mostrar todo" });
+  }
+};
+
+const mascotaId = async (req, res) => {
+  try {
+    const mascota = await Mascota.findById(req.params.id);
+    if (!mascota) {
+      return res.status(404).json({ mensaje: "Mascota no encontrada" });
     }
-]
+    res.status(201).json(mascota);
+  } catch (err) {
+    console.log(err);
+    res.status(400).json({ mensaje: "Error al mostrar por id" });
+  }
+};
 
+//// Tamo en mongo
+const crearMascota = async (req, res) => {
+  try {
+    // Da undefined
+    console.log(req.body);
+    const nuevo = await Mascota.create(req.body);
+    res.status(201).json(nuevo);
+  } catch (err) {
+    console.log(err);
+    res.status(400).json({ message: "Mascota no se ha podido crear" });
+  }
+};
 
-const mascotas = (req, res) => {
-    res.json(data)
-}
-
-const mascotaId = (req, res) => {
-    const id = parseInt(req.params.id)
-    const mascota = data.find(m => m.id === id)
-    
-    if (mascota) {
-        res.json(mascota)
-    } else {
-        res.status(404).json({ message: "Mascota no encontrada" })
+const updateMascota = async (req, res) => {
+  try {
+    const actualizado = await Mascota.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true },
+    );
+    if (!actualizado) {
+      return res.status(404).json({ mensaje: "Mascota no encontrada" });
     }
-}
+    res.status(200).json(actualizado);
+  } catch (err) {
+    res.status(400).json({ mensaje: "Error al actualizar la mascota" });
+  }
+};
 
-
-//// No consigo que vaya me voy a mongo
-const crearMascota = (req, res) =>{
-    try{
-        const { name, type, raze, img } = req.body
-        const nnuevMascota = {
-            id: data.length + 1,
-            name,
-            type,
-            raze,
-            img
-        }
-        data.push(nnuevMascota)
-        res.status(201).json(data)
-    }catch{
-        res.status(400).json({ message: "Mascota no se ha podido crear" })
+const deleteMascota = async (req, res) => {
+  try {
+    const eliminado = await Mascota.findByIdAndDelete(req.params.id);
+    if (!eliminado) {
+      return res.status(404).json({ mensaje: "Mascota no encontrada" });
     }
-}
+  } catch (err) {
+    res.status(400).json({ mensaje: "Error al eliminar la mascota" });
+  }
+};
 
-
-const updateMascota = (req, res) =>{
-    
-}
-const deleteMascota = (req, res) =>{
-    
-}
-
-export { mascotas, mascotaId, crearMascota, updateMascota, deleteMascota }
-
-
+export { mascotas, mascotaId, crearMascota, updateMascota, deleteMascota };
