@@ -1,3 +1,4 @@
+import { json } from "express"
 
 const data = [
     {
@@ -53,4 +54,33 @@ const mascotaId = (req, res) => {
     }
 }
 
-export { mascotas, mascotaId }
+
+//// No consigo que vaya me voy a mongo
+const crearMascota = (req, res) =>{
+    try{
+        const { name, type, raze, img } = req.body
+        const nnuevMascota = {
+            id: data.length + 1,
+            name,
+            type,
+            raze,
+            img
+        }
+        data.push(nnuevMascota)
+        res.status(201).json(data)
+    }catch{
+        res.status(400).json({ message: "Mascota no se ha podido crear" })
+    }
+}
+
+
+const updateMascota = (req, res) =>{
+    
+}
+const deleteMascota = (req, res) =>{
+    
+}
+
+export { mascotas, mascotaId, crearMascota, updateMascota, deleteMascota }
+
+

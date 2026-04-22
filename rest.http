@@ -2,6 +2,9 @@
 @nombre = localhost
 @port = 8000
 
+@contentType = application/json
+
+
 
 ### api basica
 GET http://{{nombre}}:{{port}}/api
@@ -37,3 +40,18 @@ GET https://examenapis.onrender.com/api/mascotas/4
 
 ### Error mascota no encontrada
 GET https://examenapis.onrender.com/api/mascotas/99
+
+
+
+#### CREAR - ELIMINAR - UPDATEAR
+
+POST http://{{nombre}}:{{port}}/api/mascotas
+Content-Type: {{contentType}}
+
+{   
+    "name":"Benito",
+    "type":"Perro",
+    "raze":"Buldog Frances",
+    "img":"dddddddd"
+}
+
