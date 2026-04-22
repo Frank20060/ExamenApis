@@ -15,7 +15,7 @@ GET http://{{nombre}}:{{port}}/api/mascotas
 
 
 ### api basica mascotas id
-GET http://{{nombre}}:{{port}}/api/mascotas/1
+GET http://{{nombre}}:{{port}}/api/mascotas/69e8f19d6012b3dec6e9311c
 
 
 ### Error mascota no encontrada
@@ -43,15 +43,33 @@ GET https://examenapis.onrender.com/api/mascotas/99
 
 
 
-#### CREAR - ELIMINAR - UPDATEAR
+### CREAR - ELIMINAR - UPDATEAR
 
 POST http://{{nombre}}:{{port}}/api/mascotas
 Content-Type: {{contentType}}
 
 {   
-    "name":"Benito",
-    "type":"Perro",
-    "raze":"Buldog Frances",
+    "name":"Pezcaito",
+    "type":"Pez",
+    "raze":"Pez dorado",
     "img":"dddddddd"
 }
+
+###
+
+
+PUT http://{{nombre}}:{{port}}/api/mascotas/69e8f9bd3d15d9d34a04c213
+Content-Type: {{contentType}}
+
+{   
+    "name":"Benito segundo",
+    "type":"Perro",
+    "raze":"Buldog Frances",
+    "img":"dddddddd"  
+}
+
+###
+
+DELETE http://{{nombre}}:{{port}}/api/mascotas/69e8f9bd3d15d9d34a04c213
+
 
