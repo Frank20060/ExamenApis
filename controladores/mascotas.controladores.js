@@ -96,6 +96,7 @@ const deleteMascota = async (req, res) => {
     if (!eliminado) {
       return res.status(404).json({ mensaje: "Mascota no encontrada" });
     }
+    return res.status(201).json({ mensaje: "Se ha eliminado correctamente" });
   } catch (err) {
     res.status(400).json({ mensaje: "Error al eliminar la mascota" });
   }

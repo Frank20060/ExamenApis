@@ -55,10 +55,10 @@ Content-Type: {{contentType}}
     "img":"dddddddd"
 }
 
-###
+### UPDATEAR
 
 
-PUT http://{{nombre}}:{{port}}/api/mascotas/69e8f9bd3d15d9d34a04c213
+PUT http://{{nombre}}:{{port}}/api/mascotas/69e8fa413d15d9d34a04c215
 Content-Type: {{contentType}}
 
 {   
@@ -68,8 +68,8 @@ Content-Type: {{contentType}}
     "img":"dddddddd"  
 }
 
-###
+### ELIMINAR
 
-DELETE http://{{nombre}}:{{port}}/api/mascotas/69e8f9bd3d15d9d34a04c213
+DELETE http://{{nombre}}:{{port}}/api/mascotas/69e8fa2d3d15d9d34a04c214
 
 
