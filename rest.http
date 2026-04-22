@@ -1,0 +1,19 @@
+
+@nombre = localhost
+@port = 8000
+
+
+### api basica
+GET http://{{nombre}}:{{port}}/api
+
+### api basica mascotas
+GET http://{{nombre}}:{{port}}/api/mascotas
+
+
+
+### api basica mascotas id
+GET http://{{nombre}}:{{port}}/api/mascotas/1
+
+
+### Error mascota no encontrada
+GET http://{{nombre}}:{{port}}/api/mascotas/99
