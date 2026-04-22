@@ -17,3 +17,23 @@ GET http://{{nombre}}:{{port}}/api/mascotas/1
 
 ### Error mascota no encontrada
 GET http://{{nombre}}:{{port}}/api/mascotas/99
+
+
+
+####CON DESPLIEGUE 
+
+
+### api basica
+GET https://examenapis.onrender.com/api
+
+### api basica mascotas
+GET https://examenapis.onrender.com/api/mascotas
+
+
+
+### api basica mascotas id
+GET https://examenapis.onrender.com/api/mascotas/4
+
+
+### Error mascota no encontrada
+GET https://examenapis.onrender.com/api/mascotas/99
